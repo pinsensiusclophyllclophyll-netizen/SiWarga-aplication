@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SiWarga"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="34">
+
+        <!-- LoginActivity - HALAMAN PERTAMA -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SiWarga">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- DashboardActivity - HALAMAN UTAMA -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- ProfilActivity - HALAMAN PROFIL -->
+        <activity
+            android:name=".ProfilActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- ListWargaActivity - DATA WARGA -->
+        <activity
+            android:name=".ListWargaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- TambahWargaActivity - TAMBAH WARGA -->
+        <activity
+            android:name=".TambahWargaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- LayananSuratActivity - LAYANAN SURAT -->
+        <activity
+            android:name=".LayananSuratActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- FormSuratActivity - FORM INPUT DATA SURAT -->
+        <activity
+            android:name=".FormSuratActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- PreviewSuratActivity - PREVIEW SURAT -->
+        <activity
+            android:name=".PreviewSuratActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- StatistikActivity - STATISTIK WARGA -->
+        <activity
+            android:name=".StatistikActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- MapsActivity - PETA DESA -->
+        <activity
+            android:name=".MapsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- LaporanActivity - LAPORAN -->
+        <activity
+            android:name=".LaporanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+        <!-- SinkronisasiActivity - SINKRONISASI DATA -->
+        <activity
+            android:name=".SinkronisasiActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SiWarga" />
+
+    </application>
+</manifest>

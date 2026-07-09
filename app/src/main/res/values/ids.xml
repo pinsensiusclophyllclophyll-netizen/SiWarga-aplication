@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="emptyState" type="id" />
+    <item name="webViewGoogle" type="id" />
+    <item name="progressBar" type="id" />
+    <item name="tvTempatLahir" type="id" />
+    <item name="tvTanggalLahir" type="id" />
+    <item name="tvRTRW" type="id" />
+    <item name="tvKeperluan" type="id" />
+    <item name="etNama" type="id" />
+    <item name="etKeperluan" type="id" />
+    <item name="btnProses" type="id" />
+    <item name="rvSurat" type="id" />
+</resources>

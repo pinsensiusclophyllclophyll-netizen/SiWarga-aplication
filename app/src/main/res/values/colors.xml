@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2E7D32</color>
+    <color name="primary_dark">#1B5E20</color>
+    <color name="primary_light">#4CAF50</color>
+    <color name="accent">#FF9800</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#424242</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="divider">#BDBDBD</color>
+    <color name="background">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#2E7D32</color>
+
+    <!-- Card Colors - Lebih Solid -->
+    <color name="card_total_warga">#E8F5E9</color>
+    <color name="card_kk">#FFF3E0</color>
+    <color name="card_laki">#E3F2FD</color>
+    <color name="card_perempuan">#FCE4EC</color>
+
+    <!-- Badge Colors -->
+    <color name="badge_laki_bg">#BBDEFB</color>
+    <color name="badge_laki_text">#1976D2</color>
+    <color name="badge_perempuan_bg">#F8BBD0</color>
+    <color name="badge_perempuan_text">#C2185B</color>
+    <color name="badge_umur_bg">#FFE0B2</color>
+    <color name="badge_umur_text">#E65100</color>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/nav_beranda"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Beranda"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/nav_warga"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Warga"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/nav_layanan"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Layanan"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/nav_notifikasi"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="Notifikasi"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/nav_profil"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Profil"
+        app:showAsAction="ifRoom" />
+
+</menu>
