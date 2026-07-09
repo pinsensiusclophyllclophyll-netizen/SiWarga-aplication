@@ -1,7 +1,7 @@
 package com.example.siwarga;
 
 public class Warga {
-    private int id;
+    private String id;  // ← UBAH dari int ke String!
     private String nama;
     private String nik;
     private String tempatLahir;
@@ -12,10 +12,13 @@ public class Warga {
     private String pekerjaan;
     private String noHp;
 
+    // Constructor kosong untuk Firebase
     public Warga() {}
 
-    public Warga(int id, String nama, String nik, String tempatLahir, String tanggalLahir,
-                 String alamat, String rtRw, String jenisKelamin, String pekerjaan, String noHp) {
+    // Constructor lengkap
+    public Warga(String id, String nama, String nik, String tempatLahir,
+                 String tanggalLahir, String alamat, String rtRw,
+                 String jenisKelamin, String pekerjaan, String noHp) {
         this.id = id;
         this.nama = nama;
         this.nik = nik;
@@ -29,8 +32,8 @@ public class Warga {
     }
 
     // Getters & Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }  // ← Parameter String!
 
     public String getNama() { return nama; }
     public void setNama(String nama) { this.nama = nama; }
