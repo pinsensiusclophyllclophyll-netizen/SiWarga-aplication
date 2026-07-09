@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
@@ -19,10 +20,17 @@ import java.util.Locale;
 
 public class DashboardActivity extends AppCompatActivity {
 
+    // TextView
     TextView tvSapaan, tvTanggal, tvTotalWarga, tvKepalaKeluarga, tvLakiLaki, tvPerempuan;
+
+    // Card Menu
     CardView cardDataWarga, cardLayananSurat, cardPeta, cardStatistik, cardLaporan, cardSinkronisasi;
+
+    // Bottom Navigation & FAB
     BottomNavigationView bottomNavigation;
     FloatingActionButton fabTambah;
+
+    // Database & Preferences
     DatabaseHelper dbHelper;
     SharedPreferences prefs;
 
@@ -31,10 +39,11 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
+        // Inisialisasi Database & Preferences
         dbHelper = new DatabaseHelper(this);
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
-        // Init TextView
+        // Inisialisasi TextView
         tvSapaan = findViewById(R.id.tvSapaan);
         tvTanggal = findViewById(R.id.tvTanggal);
         tvTotalWarga = findViewById(R.id.tvTotalWarga);
@@ -42,7 +51,7 @@ public class DashboardActivity extends AppCompatActivity {
         tvLakiLaki = findViewById(R.id.tvLakiLaki);
         tvPerempuan = findViewById(R.id.tvPerempuan);
 
-        // Init Cards
+        // Inisialisasi Card Menu
         cardDataWarga = findViewById(R.id.cardDataWarga);
         cardLayananSurat = findViewById(R.id.cardLayananSurat);
         cardPeta = findViewById(R.id.cardPeta);
@@ -50,13 +59,20 @@ public class DashboardActivity extends AppCompatActivity {
         cardLaporan = findViewById(R.id.cardLaporan);
         cardSinkronisasi = findViewById(R.id.cardSinkronisasi);
 
-        // Init Bottom Nav & FAB
+        // Inisialisasi Bottom Navigation & FAB
         bottomNavigation = findViewById(R.id.bottomNavigation);
         fabTambah = findViewById(R.id.fabTambah);
 
+        // Set sapaan dan tanggal
         setSapaanDanTanggal();
+
+        // Update statistik dari database
         updateStatistikDashboard();
+
+        // Setup navigasi card menu
         setupMenuNavigation();
+
+        // Setup bottom navigation
         setupBottomNavigation();
 
         // FAB - Tambah Warga
@@ -75,20 +91,57 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void updateStatistikDashboard() {
-        // Data dummy seperti di screenshot
-        tvTotalWarga.setText("1.250");
-        tvKepalaKeluarga.setText("450");
-        tvLakiLaki.setText("620");
-        tvPerempuan.setText("630");
+        // Ambil data REAL dari database
+        int totalWarga = dbHelper.getTotalWarga();
+        int lakiLaki = 0;
+        int perempuan = 0;
+
+        List<Warga> allWarga = dbHelper.getAllWarga();
+        for (Warga warga : allWarga) {
+            if ("Laki-laki".equals(warga.getJenisKelamin())) {
+                lakiLaki++;
+            } else if ("Perempuan".equals(warga.getJenisKelamin())) {
+                perempuan++;
+            }
+        }
+
+        // Update UI
+        tvTotalWarga.setText(String.valueOf(totalWarga));
+        tvKepalaKeluarga.setText(String.valueOf(totalWarga)); // Sementara sama dengan total
+        tvLakiLaki.setText(String.valueOf(lakiLaki));
+        tvPerempuan.setText(String.valueOf(perempuan));
     }
 
     private void setupMenuNavigation() {
-        cardDataWarga.setOnClickListener(v -> startActivity(new Intent(this, ListWargaActivity.class)));
-        cardLayananSurat.setOnClickListener(v -> startActivity(new Intent(this, LayananSuratActivity.class)));
-        cardPeta.setOnClickListener(v -> Toast.makeText(this, "Peta Wilayah - Segera hadir", Toast.LENGTH_SHORT).show());
-        cardStatistik.setOnClickListener(v -> startActivity(new Intent(this, StatistikActivity.class)));
-        cardLaporan.setOnClickListener(v -> Toast.makeText(this, "Laporan - Segera hadir", Toast.LENGTH_SHORT).show());
-        cardSinkronisasi.setOnClickListener(v -> Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show());
+        // Data Warga
+        cardDataWarga.setOnClickListener(v -> {
+            startActivity(new Intent(this, ListWargaActivity.class));
+        });
+
+        // Layanan Surat
+        cardLayananSurat.setOnClickListener(v -> {
+            startActivity(new Intent(this, LayananSuratActivity.class));
+        });
+
+        // Peta Wilayah
+        cardPeta.setOnClickListener(v -> {
+            Toast.makeText(this, "Peta Wilayah - Segera hadir", Toast.LENGTH_SHORT).show();
+        });
+
+        // Statistik
+        cardStatistik.setOnClickListener(v -> {
+            startActivity(new Intent(this, StatistikActivity.class));
+        });
+
+        // Laporan
+        cardLaporan.setOnClickListener(v -> {
+            Toast.makeText(this, "Laporan - Segera hadir", Toast.LENGTH_SHORT).show();
+        });
+
+        // Sinkronisasi
+        cardSinkronisasi.setOnClickListener(v -> {
+            Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void setupBottomNavigation() {
@@ -98,6 +151,7 @@ public class DashboardActivity extends AppCompatActivity {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_beranda) {
+                // Sudah di beranda
                 return true;
             } else if (itemId == R.id.nav_warga) {
                 startActivity(new Intent(this, ListWargaActivity.class));
@@ -109,33 +163,18 @@ public class DashboardActivity extends AppCompatActivity {
                 Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (itemId == R.id.nav_profil) {
-                showProfilOptions();
+                // TAMPILKAN PROFIL (bukan dialog lagi!)
+                startActivity(new Intent(this, ProfilActivity.class));
                 return true;
             }
             return false;
         });
     }
 
-    private void showProfilOptions() {
-        new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Profil")
-                .setMessage("Nama: " + prefs.getString("nama", "User") +
-                        "\nEmail: " + prefs.getString("username", "-"))
-                .setPositiveButton("Logout", (dialog, which) -> {
-                    SharedPreferences.Editor editor = prefs.edit();
-                    editor.clear();
-                    editor.apply();
-                    Toast.makeText(this, "Berhasil logout", Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(this, LoginActivity.class));
-                    finish();
-                })
-                .setNegativeButton("Batal", null)
-                .show();
-    }
-
     @Override
     protected void onResume() {
         super.onResume();
+        // Refresh data saat kembali dari halaman lain
         updateStatistikDashboard();
     }
 }

@@ -11,4 +11,6 @@
     <item name="etKeperluan" type="id" />
     <item name="btnProses" type="id" />
     <item name="rvSurat" type="id" />
+    <item name="ivAvatar" type="id" />
+    <item name="tvRole" type="id" />
 </resources>
