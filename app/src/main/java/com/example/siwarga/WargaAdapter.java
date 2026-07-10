@@ -66,13 +66,17 @@ public class WargaAdapter extends RecyclerView.Adapter<WargaAdapter.WargaViewHol
             context.startActivity(intent);
         });
 
-        // Tombol Hapus
         holder.btnDelete.setOnClickListener(v -> {
+            String namaTerhapus = warga.getNama();
             if (dbHelper.hapusWarga(warga.getId())) {
                 wargaList.remove(position);
                 notifyItemRemoved(position);
                 notifyItemRangeChanged(position, wargaList.size());
                 Toast.makeText(context, "Data warga dihapus", Toast.LENGTH_SHORT).show();
+
+                NotificationHelper.kirim(context,
+                        "SiWarga • Data Warga Dihapus",
+                        "Data warga atas nama " + namaTerhapus + " telah dihapus dari sistem.");
             } else {
                 Toast.makeText(context, "Gagal menghapus data", Toast.LENGTH_SHORT).show();
             }

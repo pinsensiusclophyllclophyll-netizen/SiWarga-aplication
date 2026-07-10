@@ -1,5 +1,6 @@
 package com.example.siwarga;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -40,6 +41,7 @@ public class StatistikActivity extends AppCompatActivity {
     private BarChart barChartUsia;
     private PieChart pieChartJK;
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -261,8 +263,7 @@ public class StatistikActivity extends AppCompatActivity {
                     startActivity(intent);
                     return true;
                 } else if (itemId == R.id.nav_notifikasi) {
-                    Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
-                    return true;
+                    startActivity(new Intent(this, NotifikasiActivity.class));
                 } else if (itemId == R.id.nav_profil) {
                     Intent intent = new Intent(this, ProfilActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

@@ -104,6 +104,10 @@ public class FormSuratActivity extends AppCompatActivity {
         e.putString("jenis_surat", jenisSurat); // PENTING!
         e.apply();
 
+        NotificationHelper.kirim(this,
+                "SiWarga • Pengajuan Surat Diterima",
+                "Pengajuan " + namaSurat + " atas nama " + nama + " sedang diproses.");
+
         // Kirim ke Preview
         Intent i = new Intent(this, PreviewSuratActivity.class);
         i.putExtra("JENIS_SURAT", jenisSurat);

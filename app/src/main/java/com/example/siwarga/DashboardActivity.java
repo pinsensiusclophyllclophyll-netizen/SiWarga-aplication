@@ -63,16 +63,32 @@ public class DashboardActivity extends AppCompatActivity {
         bottomNavigation = findViewById(R.id.bottomNavigation);
         btnNotifikasi = findViewById(R.id.btnNotifikasi);
 
+        // Siapkan channel notifikasi & minta izin (wajib Android 13+)
+        NotificationHelper.createChannel(this);
+        mintaIzinNotifikasi();
+
         // Setup
         setSapaanDanTanggal();
         updateStatistik();
         setupMenuNavigation();
         setupBottomNavigation();
 
-        // Tombol Notifikasi
+        // Tombol Notifikasi (ikon lonceng di header)
         btnNotifikasi.setOnClickListener(v -> {
-            Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, NotifikasiActivity.class));
         });
+    }
+
+    /** Minta izin POST_NOTIFICATIONS (wajib untuk Android 13 / API 33 ke atas). */
+    private void mintaIzinNotifikasi() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            if (androidx.core.app.ActivityCompat.checkSelfPermission(this,
+                    android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                androidx.core.app.ActivityCompat.requestPermissions(this,
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
     }
 
     private void setSapaanDanTanggal() {
@@ -127,7 +143,7 @@ public class DashboardActivity extends AppCompatActivity {
         });
 
         cardSinkronisasi.setOnClickListener(v -> {
-            Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, SinkronisasiActivity.class));
         });
     }
 
@@ -140,7 +156,7 @@ public class DashboardActivity extends AppCompatActivity {
             if (itemId == R.id.nav_beranda) {
                 return true;
             } else if (itemId == R.id.nav_notifikasi) {
-                Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, NotifikasiActivity.class));
                 return true;
             } else if (itemId == R.id.nav_profil) {
                 Intent intent = new Intent(this, ProfilActivity.class);

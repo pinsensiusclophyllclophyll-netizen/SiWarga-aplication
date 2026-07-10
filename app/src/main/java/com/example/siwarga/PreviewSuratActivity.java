@@ -114,6 +114,11 @@ public class PreviewSuratActivity extends AppCompatActivity {
             Toast.makeText(this, "Surat berhasil diunduh!\n" + fileName,
                     Toast.LENGTH_LONG).show();
 
+            String namaWarga = prefs.getString("nama", "-");
+            NotificationHelper.kirim(this,
+                    "SiWarga • Surat Berhasil Dibuat",
+                    namaSurat + " atas nama " + namaWarga + " telah berhasil dibuat dan diunduh.");
+
         } catch (IOException e) {
             Toast.makeText(this, "Gagal mengunduh: " + e.getMessage(),
                     Toast.LENGTH_LONG).show();
