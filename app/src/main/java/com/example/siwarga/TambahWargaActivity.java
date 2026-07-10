@@ -3,9 +3,9 @@ package com.example.siwarga;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
@@ -17,6 +17,7 @@ public class TambahWargaActivity extends AppCompatActivity {
 
     EditText etNama, etNIK, etTempatLahir, etTanggalLahir, etAlamat, etRTRW, etPekerjaan, etNoHp;
     RadioGroup rgJenisKelamin;
+    CheckBox cbKepalaKeluarga;
     Button btnSimpan;
     ImageView btnBack;
     DatabaseHelper dbHelper;
@@ -37,6 +38,7 @@ public class TambahWargaActivity extends AppCompatActivity {
         etPekerjaan = findViewById(R.id.etPekerjaan);
         etNoHp = findViewById(R.id.etNoHp);
         rgJenisKelamin = findViewById(R.id.rgJenisKelamin);
+        cbKepalaKeluarga = findViewById(R.id.cbKepalaKeluarga);
         btnSimpan = findViewById(R.id.btnSimpan);
         btnBack = findViewById(R.id.btnBack);
 
@@ -68,6 +70,8 @@ public class TambahWargaActivity extends AppCompatActivity {
         if (selectedId == R.id.rbLaki) jk = "Laki-laki";
         else if (selectedId == R.id.rbPerempuan) jk = "Perempuan";
 
+        boolean isKepalaKeluarga = cbKepalaKeluarga.isChecked();
+
         // Validasi
         if (nama.isEmpty() || nik.isEmpty() || tempat.isEmpty() ||
                 tanggal.isEmpty() || alamat.isEmpty()) {
@@ -80,8 +84,11 @@ public class TambahWargaActivity extends AppCompatActivity {
             return;
         }
 
-        // Simpan ke database
+        // Generate ID unik
+        String id = "W" + System.currentTimeMillis();
+
         Warga warga = new Warga();
+        warga.setId(id);
         warga.setNama(nama);
         warga.setNik(nik);
         warga.setTempatLahir(tempat);
@@ -91,6 +98,7 @@ public class TambahWargaActivity extends AppCompatActivity {
         warga.setJenisKelamin(jk);
         warga.setPekerjaan(pekerjaan);
         warga.setNoHp(noHp);
+        warga.setKepalaKeluarga(isKepalaKeluarga);
 
         if (dbHelper.tambahWarga(warga)) {
             Toast.makeText(this, "Data warga berhasil disimpan!", Toast.LENGTH_LONG).show();

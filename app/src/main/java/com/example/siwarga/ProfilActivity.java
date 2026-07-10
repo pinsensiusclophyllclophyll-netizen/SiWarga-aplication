@@ -12,9 +12,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 public class ProfilActivity extends AppCompatActivity {
 
     private SharedPreferences prefs;
+    private BottomNavigationView bottomNavigation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,100 +26,89 @@ public class ProfilActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
-        try {
-            // Init views
-            TextView tvAvatar = findViewById(R.id.tvAvatar);
-            TextView tvNama = findViewById(R.id.tvNamaProfil);
-            TextView tvEmail = findViewById(R.id.tvEmailProfil);
-            ImageView btnBack = findViewById(R.id.btnBack);
-            Button btnLogout = findViewById(R.id.btnLogout);
-            LinearLayout menuEdit = findViewById(R.id.menuEditProfil);
-            LinearLayout menuPassword = findViewById(R.id.menuGantiPassword);
-            LinearLayout menuNotif = findViewById(R.id.menuNotifikasi);
-            LinearLayout menuTentang = findViewById(R.id.menuTentang);
-            LinearLayout menuBantuan = findViewById(R.id.menuBantuan);
+        TextView tvAvatar = findViewById(R.id.tvAvatar);
+        TextView tvNama = findViewById(R.id.tvNamaProfil);
+        TextView tvEmail = findViewById(R.id.tvEmailProfil);
+        ImageView btnBack = findViewById(R.id.btnBack);
+        Button btnLogout = findViewById(R.id.btnLogout);
+        LinearLayout menuEdit = findViewById(R.id.menuEditProfil);
+        LinearLayout menuPassword = findViewById(R.id.menuGantiPassword);
+        LinearLayout menuNotif = findViewById(R.id.menuNotifikasi);
+        LinearLayout menuTentang = findViewById(R.id.menuTentang);
+        LinearLayout menuBantuan = findViewById(R.id.menuBantuan);
+        bottomNavigation = findViewById(R.id.bottomNavigation);
 
-            // Get data
-            String nama = prefs.getString("nama", "User");
-            String email = prefs.getString("username", "user@gmail.com");
+        String nama = prefs.getString("nama", "User");
+        String email = prefs.getString("username", "user@gmail.com");
 
-            // Set data
-            if (nama.length() > 0) {
-                tvAvatar.setText(String.valueOf(Character.toUpperCase(nama.charAt(0))));
-            } else {
-                tvAvatar.setText("U");
-            }
-            tvNama.setText(nama);
-            tvEmail.setText(email);
+        if (nama.length() > 0) {
+            tvAvatar.setText(String.valueOf(Character.toUpperCase(nama.charAt(0))));
+        } else {
+            tvAvatar.setText("U");
+        }
+        tvNama.setText(nama);
+        tvEmail.setText(email);
 
-            // Back button
-            if (btnBack != null) {
-                btnBack.setOnClickListener(v -> finish());
-            }
+        btnBack.setOnClickListener(v -> finish());
 
-            // Menu clicks
-            if (menuEdit != null) {
-                menuEdit.setOnClickListener(v ->
-                        Toast.makeText(this, "Edit Profil", Toast.LENGTH_SHORT).show()
-                );
-            }
+        menuEdit.setOnClickListener(v -> Toast.makeText(this, "Edit Profil", Toast.LENGTH_SHORT).show());
+        menuPassword.setOnClickListener(v -> Toast.makeText(this, "Ganti Password", Toast.LENGTH_SHORT).show());
+        menuNotif.setOnClickListener(v -> Toast.makeText(this, "Notifikasi", Toast.LENGTH_SHORT).show());
 
-            if (menuPassword != null) {
-                menuPassword.setOnClickListener(v ->
-                        Toast.makeText(this, "Ganti Password", Toast.LENGTH_SHORT).show()
-                );
-            }
+        menuTentang.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Tentang SiWarga")
+                    .setMessage("SiWarga v1.0.0\nSistem Informasi Warga\nDesa Sukamaju")
+                    .setPositiveButton("Tutup", null)
+                    .show();
+        });
 
-            if (menuNotif != null) {
-                menuNotif.setOnClickListener(v ->
-                        Toast.makeText(this, "Notifikasi", Toast.LENGTH_SHORT).show()
-                );
-            }
+        menuBantuan.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Bantuan")
+                    .setMessage("Hubungi admin desa untuk bantuan.")
+                    .setPositiveButton("Tutup", null)
+                    .show();
+        });
 
-            if (menuTentang != null) {
-                menuTentang.setOnClickListener(v -> {
-                    new AlertDialog.Builder(this)
-                            .setTitle("Tentang SiWarga")
-                            .setMessage("SiWarga v1.0.0\nSistem Informasi Warga\nDesa Sukamaju")
-                            .setPositiveButton("Tutup", null)
-                            .show();
-                });
-            }
+        btnLogout.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Keluar Akun")
+                    .setMessage("Yakin ingin keluar?")
+                    .setPositiveButton("Keluar", (dialog, which) -> {
+                        prefs.edit().clear().apply();
+                        Intent intent = new Intent(ProfilActivity.this, LoginActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    })
+                    .setNegativeButton("Batal", null)
+                    .show();
+        });
 
-            if (menuBantuan != null) {
-                menuBantuan.setOnClickListener(v -> {
-                    new AlertDialog.Builder(this)
-                            .setTitle("Bantuan")
-                            .setMessage("Hubungi admin desa untuk bantuan.")
-                            .setPositiveButton("Tutup", null)
-                            .show();
-                });
-            }
+        setupBottomNavigation();
+    }
 
-            // Logout
-            if (btnLogout != null) {
-                btnLogout.setOnClickListener(v -> {
-                    new AlertDialog.Builder(this)
-                            .setTitle("Keluar Akun")
-                            .setMessage("Yakin ingin keluar?")
-                            .setPositiveButton("Keluar", (dialog, which) -> {
-                                SharedPreferences.Editor editor = prefs.edit();
-                                editor.clear();
-                                editor.apply();
+    private void setupBottomNavigation() {
+        if (bottomNavigation != null) {
+            // HAPUS: bottomNavigation.setSelectedItemId(R.id.nav_profil);
 
-                                Intent intent = new Intent(ProfilActivity.this, LoginActivity.class);
-                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                startActivity(intent);
-                                finish();
-                            })
-                            .setNegativeButton("Batal", null)
-                            .show();
-                });
-            }
+            bottomNavigation.setOnItemSelectedListener(item -> {
+                int itemId = item.getItemId();
 
-        } catch (Exception e) {
-            Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            e.printStackTrace();
+                if (itemId == R.id.nav_beranda) {
+                    Intent intent = new Intent(this, DashboardActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(intent);
+                    return true;
+                } else if (itemId == R.id.nav_notifikasi) {
+                    Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+                    return true;
+                } else if (itemId == R.id.nav_profil) {
+                    return true;
+                }
+                return false;
+            });
         }
     }
 }

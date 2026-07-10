@@ -13,4 +13,5 @@
     <item name="rvSurat" type="id" />
     <item name="ivAvatar" type="id" />
     <item name="tvRole" type="id" />
+    <item name="fabTambahWarga" type="id" />
 </resources>

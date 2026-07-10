@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission
@@ -22,82 +21,75 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="34">
 
-        <!-- LoginActivity - HALAMAN PERTAMA -->
         <activity
             android:name=".LoginActivity"
             android:exported="true"
-            android:theme="@style/Theme.SiWarga">
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- DashboardActivity - HALAMAN UTAMA -->
         <activity
             android:name=".DashboardActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- ProfilActivity - HALAMAN PROFIL -->
         <activity
             android:name=".ProfilActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- ListWargaActivity - DATA WARGA -->
         <activity
             android:name=".ListWargaActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- TambahWargaActivity - TAMBAH WARGA -->
         <activity
             android:name=".TambahWargaActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- LayananSuratActivity - LAYANAN SURAT -->
+        <activity
+            android:name=".EditWargaActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
         <activity
             android:name=".LayananSuratActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- FormSuratActivity - FORM INPUT DATA SURAT -->
         <activity
             android:name=".FormSuratActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- PreviewSuratActivity - PREVIEW SURAT -->
         <activity
             android:name=".PreviewSuratActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- StatistikActivity - STATISTIK WARGA -->
         <activity
             android:name=".StatistikActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- MapsActivity - PETA DESA -->
         <activity
             android:name=".MapsActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- LaporanActivity - LAPORAN -->
         <activity
             android:name=".LaporanActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
-        <!-- SinkronisasiActivity - SINKRONISASI DATA -->
         <activity
             android:name=".SinkronisasiActivity"
             android:exported="false"
-            android:theme="@style/Theme.SiWarga" />
+            android:launchMode="singleTop" />
 
     </application>
 </manifest>

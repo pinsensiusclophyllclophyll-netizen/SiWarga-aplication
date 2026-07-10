@@ -1,7 +1,7 @@
 package com.example.siwarga;
 
 public class Warga {
-    private String id;  // ← UBAH dari int ke String!
+    private String id;
     private String nama;
     private String nik;
     private String tempatLahir;
@@ -11,6 +11,7 @@ public class Warga {
     private String jenisKelamin;
     private String pekerjaan;
     private String noHp;
+    private boolean isKepalaKeluarga;  // ← TAMBAH INI
 
     // Constructor kosong untuk Firebase
     public Warga() {}
@@ -18,7 +19,8 @@ public class Warga {
     // Constructor lengkap
     public Warga(String id, String nama, String nik, String tempatLahir,
                  String tanggalLahir, String alamat, String rtRw,
-                 String jenisKelamin, String pekerjaan, String noHp) {
+                 String jenisKelamin, String pekerjaan, String noHp,
+                 boolean isKepalaKeluarga) {
         this.id = id;
         this.nama = nama;
         this.nik = nik;
@@ -29,11 +31,12 @@ public class Warga {
         this.jenisKelamin = jenisKelamin;
         this.pekerjaan = pekerjaan;
         this.noHp = noHp;
+        this.isKepalaKeluarga = isKepalaKeluarga;
     }
 
     // Getters & Setters
     public String getId() { return id; }
-    public void setId(String id) { this.id = id; }  // ← Parameter String!
+    public void setId(String id) { this.id = id; }
 
     public String getNama() { return nama; }
     public void setNama(String nama) { this.nama = nama; }
@@ -61,4 +64,8 @@ public class Warga {
 
     public String getNoHp() { return noHp; }
     public void setNoHp(String noHp) { this.noHp = noHp; }
+
+    // Getter & Setter untuk isKepalaKeluarga
+    public boolean isKepalaKeluarga() { return isKepalaKeluarga; }
+    public void setKepalaKeluarga(boolean kepalaKeluarga) { isKepalaKeluarga = kepalaKeluarga; }
 }

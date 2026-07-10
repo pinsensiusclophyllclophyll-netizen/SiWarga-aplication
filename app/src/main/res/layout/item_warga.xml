@@ -12,81 +12,147 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:orientation="vertical"
+        android:padding="16dp">
 
+        <!-- Nama + Badge KK -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/tvNama"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Nama Warga"
                 android:textColor="#000000"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <!-- Badge Kepala Keluarga (akan ditampilkan/di-hide di Java) -->
             <TextView
-                android:id="@+id/tvNIK"
+                android:id="@+id/tvBadgeKK"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="NIK: -"
-                android:textColor="#757575"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/tvAlamat"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Alamat"
-                android:textColor="#424242"
-                android:textSize="13sp"
-                android:layout_marginTop="4dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:id="@+id/tvJenisKelamin"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Laki-laki"
-                    android:textColor="#1976D2"
-                    android:textSize="11sp"
-                    android:background="#E3F2FD"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp" />
-
-                <TextView
-                    android:id="@+id/tvPekerjaan"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pekerjaan"
-                    android:textColor="#2E7D32"
-                    android:textSize="11sp"
-                    android:background="#E8F5E9"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:layout_marginStart="8dp" />
-            </LinearLayout>
+                android:text=" KK"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:background="#2E7D32"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/btnDelete"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:src="@android:drawable/ic_menu_delete"
-            android:tint="#F44336"
-            android:padding="4dp"
-            android:layout_marginStart="8dp" />
+        <!-- NIK -->
+        <TextView
+            android:id="@+id/tvNIK"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="NIK: -"
+            android:textColor="#757575"
+            android:textSize="13sp" />
+
+        <!-- Tempat, Tanggal Lahir -->
+        <TextView
+            android:id="@+id/tvTempatTanggalLahir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tempat, Tanggal Lahir: -"
+            android:textColor="#424242"
+            android:textSize="13sp" />
+
+        <!-- Alamat -->
+        <TextView
+            android:id="@+id/tvAlamat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Alamat: -"
+            android:textColor="#424242"
+            android:textSize="13sp" />
+
+        <!-- RT/RW -->
+        <TextView
+            android:id="@+id/tvRTRW"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="RT/RW: -"
+            android:textColor="#424242"
+            android:textSize="13sp" />
+
+        <!-- Jenis Kelamin & Pekerjaan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tvJenisKelamin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Laki-laki"
+                android:textColor="#1976D2"
+                android:textSize="11sp"
+                android:background="#E3F2FD"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp" />
+
+            <TextView
+                android:id="@+id/tvPekerjaan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Pekerjaan"
+                android:textColor="#2E7D32"
+                android:textSize="11sp"
+                android:background="#E8F5E9"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp" />
+        </LinearLayout>
+
+        <!-- No HP -->
+        <TextView
+            android:id="@+id/tvNoHp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No. HP: -"
+            android:textColor="#424242"
+            android:textSize="13sp" />
+
+        <!-- Tombol Edit & Hapus -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="12dp">
+
+            <ImageView
+                android:id="@+id/btnEdit"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_menu_edit"
+                android:padding="4dp"
+                android:layout_marginEnd="16dp"
+                app:tint="#2196F3" />
+
+            <ImageView
+                android:id="@+id/btnDelete"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_menu_delete"
+                android:padding="4dp"
+                app:tint="#F44336" />
+        </LinearLayout>
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>

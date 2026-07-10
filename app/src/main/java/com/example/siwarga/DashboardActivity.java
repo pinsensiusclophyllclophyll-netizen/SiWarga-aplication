@@ -3,15 +3,14 @@ package com.example.siwarga;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -21,29 +20,30 @@ import java.util.Locale;
 public class DashboardActivity extends AppCompatActivity {
 
     // TextView
-    TextView tvSapaan, tvTanggal, tvTotalWarga, tvKepalaKeluarga, tvLakiLaki, tvPerempuan;
+    private TextView tvSapaan, tvTanggal;
+    private TextView tvTotalWarga, tvKepalaKeluarga, tvLakiLaki, tvPerempuan;
 
     // Card Menu
-    CardView cardDataWarga, cardLayananSurat, cardPeta, cardStatistik, cardLaporan, cardSinkronisasi;
+    private CardView cardDataWarga, cardLayananSurat, cardPeta, cardStatistik, cardLaporan, cardSinkronisasi;
 
-    // Bottom Navigation & FAB
-    BottomNavigationView bottomNavigation;
-    FloatingActionButton fabTambah;
+    // Bottom Navigation & Notifikasi
+    private BottomNavigationView bottomNavigation;
+    private ImageView btnNotifikasi;
 
     // Database & Preferences
-    DatabaseHelper dbHelper;
-    SharedPreferences prefs;
+    private DatabaseHelper dbHelper;
+    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Inisialisasi Database & Preferences
+        // Inisialisasi
         dbHelper = new DatabaseHelper(this);
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
-        // Inisialisasi TextView
+        // Init TextView
         tvSapaan = findViewById(R.id.tvSapaan);
         tvTanggal = findViewById(R.id.tvTanggal);
         tvTotalWarga = findViewById(R.id.tvTotalWarga);
@@ -51,7 +51,7 @@ public class DashboardActivity extends AppCompatActivity {
         tvLakiLaki = findViewById(R.id.tvLakiLaki);
         tvPerempuan = findViewById(R.id.tvPerempuan);
 
-        // Inisialisasi Card Menu
+        // Init Card Menu
         cardDataWarga = findViewById(R.id.cardDataWarga);
         cardLayananSurat = findViewById(R.id.cardLayananSurat);
         cardPeta = findViewById(R.id.cardPeta);
@@ -59,25 +59,19 @@ public class DashboardActivity extends AppCompatActivity {
         cardLaporan = findViewById(R.id.cardLaporan);
         cardSinkronisasi = findViewById(R.id.cardSinkronisasi);
 
-        // Inisialisasi Bottom Navigation & FAB
+        // Init Bottom Navigation & Notifikasi
         bottomNavigation = findViewById(R.id.bottomNavigation);
-        fabTambah = findViewById(R.id.fabTambah);
+        btnNotifikasi = findViewById(R.id.btnNotifikasi);
 
-        // Set sapaan dan tanggal
+        // Setup
         setSapaanDanTanggal();
-
-        // Update statistik dari database
-        updateStatistikDashboard();
-
-        // Setup navigasi card menu
+        updateStatistik();
         setupMenuNavigation();
-
-        // Setup bottom navigation
         setupBottomNavigation();
 
-        // FAB - Tambah Warga
-        fabTambah.setOnClickListener(v -> {
-            startActivity(new Intent(this, TambahWargaActivity.class));
+        // Tombol Notifikasi
+        btnNotifikasi.setOnClickListener(v -> {
+            Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -90,9 +84,9 @@ public class DashboardActivity extends AppCompatActivity {
         tvTanggal.setText("Per " + sdf.format(calendar.getTime()));
     }
 
-    private void updateStatistikDashboard() {
-        // Ambil data REAL dari database
+    private void updateStatistik() {
         int totalWarga = dbHelper.getTotalWarga();
+        int kepalaKeluarga = dbHelper.getJumlahKepalaKeluarga();
         int lakiLaki = 0;
         int perempuan = 0;
 
@@ -105,40 +99,33 @@ public class DashboardActivity extends AppCompatActivity {
             }
         }
 
-        // Update UI
         tvTotalWarga.setText(String.valueOf(totalWarga));
-        tvKepalaKeluarga.setText(String.valueOf(totalWarga)); // Sementara sama dengan total
+        tvKepalaKeluarga.setText(String.valueOf(kepalaKeluarga));
         tvLakiLaki.setText(String.valueOf(lakiLaki));
         tvPerempuan.setText(String.valueOf(perempuan));
     }
 
     private void setupMenuNavigation() {
-        // Data Warga
         cardDataWarga.setOnClickListener(v -> {
             startActivity(new Intent(this, ListWargaActivity.class));
         });
 
-        // Layanan Surat
         cardLayananSurat.setOnClickListener(v -> {
             startActivity(new Intent(this, LayananSuratActivity.class));
         });
 
-        // Peta Wilayah
         cardPeta.setOnClickListener(v -> {
             Toast.makeText(this, "Peta Wilayah - Segera hadir", Toast.LENGTH_SHORT).show();
         });
 
-        // Statistik
         cardStatistik.setOnClickListener(v -> {
             startActivity(new Intent(this, StatistikActivity.class));
         });
 
-        // Laporan
         cardLaporan.setOnClickListener(v -> {
             Toast.makeText(this, "Laporan - Segera hadir", Toast.LENGTH_SHORT).show();
         });
 
-        // Sinkronisasi
         cardSinkronisasi.setOnClickListener(v -> {
             Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show();
         });
@@ -151,20 +138,14 @@ public class DashboardActivity extends AppCompatActivity {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_beranda) {
-                // Sudah di beranda
-                return true;
-            } else if (itemId == R.id.nav_warga) {
-                startActivity(new Intent(this, ListWargaActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_layanan) {
-                startActivity(new Intent(this, LayananSuratActivity.class));
                 return true;
             } else if (itemId == R.id.nav_notifikasi) {
                 Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (itemId == R.id.nav_profil) {
-                // TAMPILKAN PROFIL (bukan dialog lagi!)
-                startActivity(new Intent(this, ProfilActivity.class));
+                Intent intent = new Intent(this, ProfilActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
                 return true;
             }
             return false;
@@ -174,7 +155,6 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh data saat kembali dari halaman lain
-        updateStatistikDashboard();
+        updateStatistik();
     }
 }

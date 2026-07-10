@@ -9,18 +9,6 @@
         app:showAsAction="ifRoom" />
 
     <item
-        android:id="@+id/nav_warga"
-        android:icon="@drawable/ic_data_warga"
-        android:title="Warga"
-        app:showAsAction="ifRoom" />
-
-    <item
-        android:id="@+id/nav_layanan"
-        android:icon="@drawable/ic_layanan_surat"
-        android:title="Layanan"
-        app:showAsAction="ifRoom" />
-
-    <item
         android:id="@+id/nav_notifikasi"
         android:icon="@drawable/ic_notifikasi"
         android:title="Notifikasi"
