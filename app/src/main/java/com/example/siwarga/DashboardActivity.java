@@ -39,7 +39,7 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Inisialisasi
+        // Inisialisasi Database & Preferences
         dbHelper = new DatabaseHelper(this);
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
@@ -63,32 +63,16 @@ public class DashboardActivity extends AppCompatActivity {
         bottomNavigation = findViewById(R.id.bottomNavigation);
         btnNotifikasi = findViewById(R.id.btnNotifikasi);
 
-        // Siapkan channel notifikasi & minta izin (wajib Android 13+)
-        NotificationHelper.createChannel(this);
-        mintaIzinNotifikasi();
-
         // Setup
         setSapaanDanTanggal();
         updateStatistik();
         setupMenuNavigation();
         setupBottomNavigation();
 
-        // Tombol Notifikasi (ikon lonceng di header)
+        // Tombol Notifikasi di Header
         btnNotifikasi.setOnClickListener(v -> {
-            startActivity(new Intent(this, NotifikasiActivity.class));
+            Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
         });
-    }
-
-    /** Minta izin POST_NOTIFICATIONS (wajib untuk Android 13 / API 33 ke atas). */
-    private void mintaIzinNotifikasi() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            if (androidx.core.app.ActivityCompat.checkSelfPermission(this,
-                    android.Manifest.permission.POST_NOTIFICATIONS)
-                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                androidx.core.app.ActivityCompat.requestPermissions(this,
-                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
-            }
-        }
     }
 
     private void setSapaanDanTanggal() {
@@ -122,28 +106,34 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupMenuNavigation() {
+        // Data Warga
         cardDataWarga.setOnClickListener(v -> {
             startActivity(new Intent(this, ListWargaActivity.class));
         });
 
+        // Layanan Surat
         cardLayananSurat.setOnClickListener(v -> {
             startActivity(new Intent(this, LayananSuratActivity.class));
         });
 
+        // Peta Wilayah
         cardPeta.setOnClickListener(v -> {
             Toast.makeText(this, "Peta Wilayah - Segera hadir", Toast.LENGTH_SHORT).show();
         });
 
+        // Statistik
         cardStatistik.setOnClickListener(v -> {
             startActivity(new Intent(this, StatistikActivity.class));
         });
 
+        // ✅ LAPORAN (SUDAH DIPERBAIKI - BUKA HALAMAN LAPORAN)
         cardLaporan.setOnClickListener(v -> {
-            Toast.makeText(this, "Laporan - Segera hadir", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, LaporanActivity.class));
         });
 
+        // Sinkronisasi
         cardSinkronisasi.setOnClickListener(v -> {
-            startActivity(new Intent(this, SinkronisasiActivity.class));
+            Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -154,9 +144,10 @@ public class DashboardActivity extends AppCompatActivity {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_beranda) {
+                // Sudah di Beranda
                 return true;
             } else if (itemId == R.id.nav_notifikasi) {
-                startActivity(new Intent(this, NotifikasiActivity.class));
+                Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (itemId == R.id.nav_profil) {
                 Intent intent = new Intent(this, ProfilActivity.class);
@@ -171,6 +162,7 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Refresh data statistik saat kembali ke dashboard
         updateStatistik();
     }
 }

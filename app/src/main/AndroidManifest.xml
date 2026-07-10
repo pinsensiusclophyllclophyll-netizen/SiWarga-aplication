@@ -98,5 +98,9 @@
             android:exported="false"
             android:launchMode="singleTop" />
 
+        <activity
+            android:name=".EksporLaporanActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
     </application>
 </manifest>
