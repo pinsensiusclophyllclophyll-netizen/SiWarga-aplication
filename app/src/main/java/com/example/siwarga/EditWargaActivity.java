@@ -131,6 +131,11 @@ public class EditWargaActivity extends AppCompatActivity {
 
         if (dbHelper.updateWarga(warga)) {
             Toast.makeText(this, "Data berhasil diupdate!", Toast.LENGTH_LONG).show();
+
+            NotificationHelper.kirim(this,
+                    "SiWarga • Data Warga Diperbarui",
+                    "Data warga atas nama " + nama + " berhasil diperbarui.");
+
             finish();
         } else {
             Toast.makeText(this, "Gagal mengupdate data!", Toast.LENGTH_LONG).show();

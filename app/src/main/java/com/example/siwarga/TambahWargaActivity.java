@@ -102,6 +102,11 @@ public class TambahWargaActivity extends AppCompatActivity {
 
         if (dbHelper.tambahWarga(warga)) {
             Toast.makeText(this, "Data warga berhasil disimpan!", Toast.LENGTH_LONG).show();
+
+            NotificationHelper.kirim(this,
+                    "SiWarga • Data Warga Ditambahkan",
+                    "Data warga atas nama " + nama + " berhasil ditambahkan.");
+
             finish();
         } else {
             Toast.makeText(this, "Gagal menyimpan! NIK mungkin sudah ada.", Toast.LENGTH_LONG).show();

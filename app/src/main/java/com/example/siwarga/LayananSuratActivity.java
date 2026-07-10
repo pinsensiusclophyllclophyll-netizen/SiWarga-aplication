@@ -61,8 +61,7 @@ public class LayananSuratActivity extends AppCompatActivity implements SuratAdap
                     startActivity(intent);
                     return true;
                 } else if (itemId == R.id.nav_notifikasi) {
-                    Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
-                    return true;
+                    startActivity(new Intent(this, NotifikasiActivity.class));
                 } else if (itemId == R.id.nav_profil) {
                     Intent intent = new Intent(this, ProfilActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

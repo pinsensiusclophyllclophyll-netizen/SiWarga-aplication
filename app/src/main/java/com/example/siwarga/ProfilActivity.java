@@ -102,8 +102,7 @@ public class ProfilActivity extends AppCompatActivity {
                     startActivity(intent);
                     return true;
                 } else if (itemId == R.id.nav_notifikasi) {
-                    Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
-                    return true;
+                    startActivity(new Intent(this, NotifikasiActivity.class));
                 } else if (itemId == R.id.nav_profil) {
                     return true;
                 }
