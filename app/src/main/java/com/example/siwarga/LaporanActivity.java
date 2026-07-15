@@ -211,8 +211,11 @@ public class LaporanActivity extends AppCompatActivity {
                     startActivity(intent);
                     return true;
                 } else if (itemId == R.id.nav_notifikasi) {
-                    Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(this, NotifikasiActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(intent);
                     return true;
+
                 } else if (itemId == R.id.nav_profil) {
                     Intent intent = new Intent(this, ProfilActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

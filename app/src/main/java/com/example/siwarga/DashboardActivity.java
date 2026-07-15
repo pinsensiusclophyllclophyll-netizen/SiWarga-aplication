@@ -39,7 +39,7 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Inisialisasi Database & Preferences
+        // Inisialisasi
         dbHelper = new DatabaseHelper(this);
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
@@ -71,7 +71,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         // Tombol Notifikasi di Header
         btnNotifikasi.setOnClickListener(v -> {
-            Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, NotifikasiActivity.class));
         });
     }
 
@@ -126,14 +126,14 @@ public class DashboardActivity extends AppCompatActivity {
             startActivity(new Intent(this, StatistikActivity.class));
         });
 
-        // ✅ LAPORAN (SUDAH DIPERBAIKI - BUKA HALAMAN LAPORAN)
+        // ✅ LAPORAN - Buka halaman Laporan
         cardLaporan.setOnClickListener(v -> {
             startActivity(new Intent(this, LaporanActivity.class));
         });
 
-        // Sinkronisasi
+        // ✅ SINKRONISASI - Buka halaman Sinkronisasi (BUKAN toast lagi!)
         cardSinkronisasi.setOnClickListener(v -> {
-            Toast.makeText(this, "Sinkronisasi - Segera hadir", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, SinkronisasiActivity.class));
         });
     }
 
@@ -144,10 +144,12 @@ public class DashboardActivity extends AppCompatActivity {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_beranda) {
-                // Sudah di Beranda
                 return true;
             } else if (itemId == R.id.nav_notifikasi) {
-                Toast.makeText(this, "Notifikasi - Segera hadir", Toast.LENGTH_SHORT).show();
+                // ✅ Buka NotifikasiActivity (BUKAN toast lagi!)
+                Intent intent = new Intent(this, NotifikasiActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
                 return true;
             } else if (itemId == R.id.nav_profil) {
                 Intent intent = new Intent(this, ProfilActivity.class);
@@ -162,7 +164,6 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh data statistik saat kembali ke dashboard
         updateStatistik();
     }
 }
