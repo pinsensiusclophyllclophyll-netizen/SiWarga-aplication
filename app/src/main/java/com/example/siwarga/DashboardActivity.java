@@ -19,18 +19,11 @@ import java.util.Locale;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    // TextView
     private TextView tvSapaan, tvTanggal;
     private TextView tvTotalWarga, tvKepalaKeluarga, tvLakiLaki, tvPerempuan;
-
-    // Card Menu
     private CardView cardDataWarga, cardLayananSurat, cardPeta, cardStatistik, cardLaporan, cardSinkronisasi;
-
-    // Bottom Navigation & Notifikasi
     private BottomNavigationView bottomNavigation;
     private ImageView btnNotifikasi;
-
-    // Database & Preferences
     private DatabaseHelper dbHelper;
     private SharedPreferences prefs;
 
@@ -39,7 +32,6 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Inisialisasi
         dbHelper = new DatabaseHelper(this);
         prefs = getSharedPreferences("SiWargaPrefs", MODE_PRIVATE);
 
@@ -71,7 +63,9 @@ public class DashboardActivity extends AppCompatActivity {
 
         // Tombol Notifikasi di Header
         btnNotifikasi.setOnClickListener(v -> {
-            startActivity(new Intent(this, NotifikasiActivity.class));
+            Intent intent = new Intent(this, NotifikasiActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
     }
 
@@ -106,55 +100,66 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupMenuNavigation() {
-        // Data Warga
         cardDataWarga.setOnClickListener(v -> {
-            startActivity(new Intent(this, ListWargaActivity.class));
+            Intent intent = new Intent(this, ListWargaActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
-        // Layanan Surat
         cardLayananSurat.setOnClickListener(v -> {
-            startActivity(new Intent(this, LayananSuratActivity.class));
+            Intent intent = new Intent(this, LayananSuratActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
-        // Peta Wilayah
         cardPeta.setOnClickListener(v -> {
             Toast.makeText(this, "Peta Wilayah - Segera hadir", Toast.LENGTH_SHORT).show();
         });
 
-        // Statistik
         cardStatistik.setOnClickListener(v -> {
-            startActivity(new Intent(this, StatistikActivity.class));
+            Intent intent = new Intent(this, StatistikActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
-        // ✅ LAPORAN - Buka halaman Laporan
         cardLaporan.setOnClickListener(v -> {
-            startActivity(new Intent(this, LaporanActivity.class));
+            Intent intent = new Intent(this, LaporanActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
-        // ✅ SINKRONISASI - Buka halaman Sinkronisasi (BUKAN toast lagi!)
         cardSinkronisasi.setOnClickListener(v -> {
-            startActivity(new Intent(this, SinkronisasiActivity.class));
+            Intent intent = new Intent(this, SinkronisasiActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
     }
 
     private void setupBottomNavigation() {
+        // ✅ Set highlight ke Beranda (halaman ini)
         bottomNavigation.setSelectedItemId(R.id.nav_beranda);
 
         bottomNavigation.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_beranda) {
+                // Sudah di Beranda
                 return true;
+
             } else if (itemId == R.id.nav_notifikasi) {
-                // ✅ Buka NotifikasiActivity (BUKAN toast lagi!)
                 Intent intent = new Intent(this, NotifikasiActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                finish(); // ✅ Tutup DashboardActivity
                 return true;
+
             } else if (itemId == R.id.nav_profil) {
                 Intent intent = new Intent(this, ProfilActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                finish(); // ✅ Tutup DashboardActivity
                 return true;
             }
             return false;
